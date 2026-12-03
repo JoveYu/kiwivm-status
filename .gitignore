@@ -1,0 +1,3 @@
+# 本地配置包含 API Key；可提交不含密钥的 config.example.toml。
+config.toml
+__pycache__/

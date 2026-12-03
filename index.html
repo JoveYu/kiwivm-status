@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>KiwiVM 服务器状态</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.55 system-ui, sans-serif; margin: 0; }
+  main { max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  h1, p { margin: 0; }
+  header p { margin-top: .25rem; }
+  button { font: inherit; padding: .35rem .75rem; cursor: pointer; }
+  .table { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; text-align: left; }
+  th, td { padding: .65rem .8rem; border-bottom: 1px solid GrayText; vertical-align: top; }
+  th { white-space: nowrap; }
+  .address, .reset { white-space: nowrap; }
+  .traffic { min-width: 12rem; }
+  .traffic progress { display: block; width: 100%; margin: .25rem 0; accent-color: #3b82f6; }
+  small { display: block; margin-top: .25rem; }
+  td span { display: inline-block; padding: 0 .5em; border-radius: .35em; white-space: nowrap; }
+  .running { background: #dcfce7; color: #14532d; }
+  .stopped, .failed { background: #fee2e2; color: #7f1d1d; }
+  .unknown { background: #fef3c7; color: #713f12; }
+</style>
+<main>
+  <header>
+    <div>
+      <h1>KiwiVM 服务器状态</h1>
+      <p>共 $count 台 · 查询完成时间：$checked_at</p>
+    </div>
+    <form action="/" method="get"><button type="submit">重新查询</button></form>
+  </header>
+  <div class="table">
+    <table aria-label="服务器列表">
+      <thead>
+        <tr><th>域名</th><th>运行状态</th><th>IP 地址</th><th>月流量使用</th><th>下次流量重置</th></tr>
+      </thead>
+      <tbody>
+        $rows
+      </tbody>
+    </table>
+  </div>
+</main>
+<script nonce="$script_nonce">
+  const formatter = new Intl.DateTimeFormat(document.documentElement.lang, {
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  });
+  for (const time of document.querySelectorAll('time[datetime]')) {
+    time.textContent = formatter.format(new Date(time.dateTime));
+  }
+</script>
+</html>
