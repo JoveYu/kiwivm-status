@@ -1,0 +1,6 @@
+# 复制为 config.toml，并填写实际的域名、VEID 和 KiwiVM API Key。
+# 每台服务器使用一个 [[servers]] 条目。
+[[servers]]
+domain = "server.example.com"
+veid = 123456
+api_key = "REPLACE_WITH_YOUR_KIWIVM_API_KEY"
